@@ -1,0 +1,27 @@
+clc;
+clear;
+close all;
+% Motor parameters (example values – adjust as needed)
+P = 4;              % Number of poles
+f = 50;             % Supply frequency (Hz)
+V = 400;            % Line voltage (V)
+R1 = 0.5;           % Stator resistance (ohm)
+R2 = 0.3;           % Rotor resistance (ohm)
+X1 = 1.5;           % Stator reactance (ohm)
+X2 = 1.5;           % Rotor reactance (ohm)
+% Constants
+Ns = 120*f/P;                     % Synchronous speed (rpm)
+ws = 2*pi*Ns/60;                  % Synchronous speed (rad/s)
+Vph = V/sqrt(3);                  % Phase voltage
+% Slip range
+s = linspace(0.001,1,1000);
+% Electromagnetic torque equation
+T = (3*Vph.^2.*(R2./s)) ./ ...
+    (ws*((R1 + R2./s).^2 + (X1 + X2).^2));
+% Plot
+figure;
+plot(s, T, 'LineWidth', 2);
+grid on;
+xlabel('Slip (s)');
+ylabel('Electromagnetic Torque (Nm)');
+title('Induction Motor Torque vs Slip Characteristic');
